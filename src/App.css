@@ -1,38 +1,194 @@
-.App {
-  text-align: center;
+/* Reset default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Custom scrollbar */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 6px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: #f1f1f1;
 }
 
-.App-link {
-  color: #61dafb;
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
 }
 
-@keyframes App-logo-spin {
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Animation for typing indicator */
+@keyframes spin {
   from {
     transform: rotate(0deg);
   }
   to {
     transform: rotate(360deg);
   }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Wave animation */
+.wave {
+  animation: wave 1.2s 1;
+  transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(-10deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(8deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Utility classes for Tailwind-like styling */
+.min-h-screen { min-height: 100vh; }
+.bg-gray-100 { background-color: #f3f4f6; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.max-w-4xl { max-width: 56rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.bg-white { background-color: white; }
+.rounded-xl { border-radius: 0.75rem; }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+.overflow-hidden { overflow: hidden; }
+.bg-gradient-to-r { background: linear-gradient(to right, var(--tw-gradient-stops)); }
+.from-blue-600 { --tw-gradient-from: #2563eb; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(37, 99, 235, 0)); }
+.to-blue-700 { --tw-gradient-to: #1d4ed8; }
+.text-white { color: white; }
+.p-6 { padding: 1.5rem; }
+.p-4 { padding: 1rem; }
+.p-3 { padding: 0.75rem; }
+.flex { display: flex; }
+.items-center { align-items: center; }
+.gap-3 { gap: 0.75rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-1 { gap: 0.25rem; }
+.bg-opacity-20 { background-color: rgba(255, 255, 255, 0.2); }
+.p-2 { padding: 0.5rem; }
+.rounded-full { border-radius: 9999px; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.font-bold { font-weight: 700; }
+.text-blue-100 { color: #dbeafe; }
+.bg-gray-50 { background-color: #f9fafb; }
+.border-b { border-bottom-width: 1px; border-color: #e5e7eb; }
+.border-t { border-top-width: 1px; border-color: #e5e7eb; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-gray-600 { color: #4b5563; }
+.text-gray-500 { color: #6b7280; }
+.text-gray-800 { color: #1f2937; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mt-2 { margin-top: 0.5rem; }
+.my-1 { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+.ml-4 { margin-left: 1rem; }
+.flex-wrap { flex-wrap: wrap; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.bg-blue-100 { background-color: #dbeafe; }
+.text-blue-700 { color: #1d4ed8; }
+.text-blue-600 { color: #2563eb; }
+.rounded-full { border-radius: 9999px; }
+.hover\:bg-blue-200:hover { background-color: #bfdbfe; }
+.transition-colors { transition: color 150ms, background-color 150ms; }
+.h-96 { height: 24rem; }
+.overflow-y-auto { overflow-y: auto; }
+.space-y-4 > * + * { margin-top: 1rem; }
+.justify-end { justify-content: flex-end; }
+.justify-start { justify-content: flex-start; }
+.flex-shrink-0 { flex-shrink: 0; }
+.w-8 { width: 2rem; }
+.h-8 { height: 2rem; }
+.max-w-md { max-width: 28rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.bg-blue-600 { background-color: #2563eb; }
+.bg-gray-100 { background-color: #f3f4f6; }
+.opacity-70 { opacity: 0.7; }
+.flex-1 { flex: 1 1 0%; }
+.border { border-width: 1px; }
+.border-gray-300 { border-color: #d1d5db; }
+.focus\:outline-none:focus { outline: none; }
+.focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--tw-ring-color); }
+.focus\:ring-blue-500:focus { --tw-ring-color: #3b82f6; }
+.focus\:border-transparent:focus { border-color: transparent; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.hover\:bg-blue-700:hover { background-color: #1d4ed8; }
+.disabled\:opacity-50:disabled { opacity: 0.5; }
+.disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+/* Add this at the end of your CSS file */
+.message-timestamp {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s;
+  position: absolute;
+  right: 0.5rem;
+  bottom: -1.2rem;
+  background: #f3f4f6;
+  color: #6b7280;
+  padding: 2px 8px;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  z-index: 10;
+}
+.message-bubble:hover .message-timestamp {
+  visibility: visible;
+  opacity: 1;
+}
+.user-gradient {
+  background: linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
+}
+.bot-gradient {
+  background: linear-gradient(90deg, #f3f4f6 0%, #e0e7ff 100%);
+}
+.emoji-popup {
+  animation: pop 0.4s cubic-bezier(.17,.67,.83,.67);
+  display: inline-block;
+}
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animated-bg {
+  background: linear-gradient(270deg, #38bdf8, #6366f1, #f472b6, #38bdf8);
+  background-size: 800% 800%;
+  animation: gradientMove 12s ease infinite;
+}
+@keyframes gradientMove {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+.mascot {
+  position: fixed;
+  bottom: 2.5rem;
+  left: 2.5rem;
+  font-size: 2.5rem;
+  z-index: 101;
+  animation: mascotBounce 2s infinite;
+  cursor: pointer;
+}
+@keyframes mascotBounce {
+  0%, 100% { transform: translateY(0);}
+  50% { transform: translateY(-12px);}
 }
